@@ -34,6 +34,11 @@ def main() -> None:
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
+    # Round-trip check: what landed on disk must be exactly the gated line.
+    with open(out_path, encoding="utf-8") as f:
+        written = f.read()
+    if written != line:
+        raise ValueError("entry.txt on disk does not match the gated line")
 
 
 if __name__ == "__main__":
